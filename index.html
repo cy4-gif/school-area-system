@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>SCHOOL AREA SYSTEM</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+      <div class="brand">
+        <div class="brand-icon">S</div>
+        <div>
+          <h2>SCHOOL AREA</h2>
+          <span>MANAGEMENT SYSTEM</span>
+        </div>
+      </div>
+
+      <div class="menu-label">เมนูหลัก</div>
+
+      <nav class="menu">
+        <a href="#" class="menu-item active" data-page="dashboard">
+          <span class="menu-icon">▦</span>
+          <span>ภาพรวมระบบ</span>
+        </a>
+
+        <a href="#" class="menu-item" data-page="areas">
+          <span class="menu-icon">⌖</span>
+          <span>ตรวจสอบเขตพื้นที่</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="system-status">
+          <span class="status-dot"></span>
+          <div>
+            <strong>ระบบพร้อมใช้งาน</strong>
+            <small>SCHOOL AREA SYSTEM</small>
+          </div>
+        </div>
+        <div class="version">VERSION 1.0.0</div>
+      </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="เปิดเมนู">
+          ☰
+        </button>
+
+        <div class="breadcrumb">
+          <span>หน้าหลัก</span>
+          <span class="separator">/</span>
+          <strong id="pageTitle">ภาพรวมระบบ</strong>
+        </div>
+
+        <div class="topbar-right">
+          <div class="date-display" id="currentDate">กำลังโหลดวันที่...</div>
+          <div class="profile">
+            <div class="profile-avatar">S</div>
+            <div class="profile-info">
+              <strong>ผู้ใช้งานทั่วไป</strong>
+              <small>PUBLIC USER</small>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- DASHBOARD PAGE -->
+      <section class="page active" id="dashboardPage">
+
+        <div class="welcome">
+          <div>
+            <div class="eyebrow">SCHOOL AREA MANAGEMENT</div>
+            <h1>ภาพรวมระบบตรวจสอบพื้นที่</h1>
+            <p>ระบบติดตามและตรวจสอบความเรียบร้อยของเขตพื้นที่ภายในโรงเรียน</p>
+          </div>
+
+          <div class="welcome-icon">🏫</div>
+        </div>
+
+        <!-- STATISTICS -->
+        <div class="stats-grid">
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span>พื้นที่ทั้งหมด</span>
+              <div class="stat-icon blue">⌖</div>
+            </div>
+            <h2 id="totalAreas">0</h2>
+            <small>จำนวนเขตพื้นที่ในโรงเรียน</small>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span>ตรวจสอบแล้ว</span>
+              <div class="stat-icon green">✓</div>
+            </div>
+            <h2 id="completedAreas">0</h2>
+            <small>พื้นที่ที่ตรวจสอบแล้ววันนี้</small>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span>ต้องปรับปรุง</span>
+              <div class="stat-icon orange">!</div>
+            </div>
+            <h2 id="pendingAreas">0</h2>
+            <small>พื้นที่ที่ต้องปรับปรุง</small>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span>ยังไม่ตรวจสอบ</span>
+              <div class="stat-icon purple">◷</div>
+            </div>
+            <h2 id="uncheckedAreas">0</h2>
+            <small>พื้นที่ที่ยังไม่มีผลตรวจวันนี้</small>
+          </div>
+
+        </div>
+
+        <!-- AREA TABLE -->
+        <div class="content-card">
+
+          <div class="card-heading">
+            <div>
+              <h2>รายการเขตพื้นที่</h2>
+              <p>ข้อมูลเขตพื้นที่ภายในโรงเรียน</p>
+            </div>
+
+            <button class="refresh-btn" id="refreshButton">
+              ↻ รีเฟรชข้อมูล
+            </button>
+          </div>
+
+          <div class="toolbar">
+            <div class="search-box">
+              <span>⌕</span>
+              <input
+                type="search"
+                id="searchInput"
+                placeholder="ค้นหาชื่อพื้นที่..."
+              >
+            </div>
+          </div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>ลำดับ</th>
+                  <th>ชื่อพื้นที่</th>
+                  <th>รายละเอียด</th>
+                  <th>ห้องรับผิดชอบ</th>
+                  <th>สถานะ</th>
+                </tr>
+              </thead>
+
+              <tbody id="areaTableBody">
+                <tr>
+                  <td colspan="5" class="empty-cell">
+                    ยังไม่มีข้อมูลพื้นที่
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="table-footer">
+            <span id="tableCount">แสดงข้อมูล 0 รายการ</span>
+            <span>ข้อมูลจากฐานข้อมูลโรงเรียน</span>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- AREAS PAGE -->
+      <section class="page" id="areasPage">
+
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow">AREA INSPECTION</div>
+            <h1>ตรวจสอบเขตพื้นที่</h1>
+            <p>รายการพื้นที่ทั้งหมดภายในโรงเรียน</p>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <div class="card-heading">
+            <div>
+              <h2>ข้อมูลพื้นที่</h2>
+              <p>ค้นหาและตรวจสอบสถานะพื้นที่</p>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <div class="search-box">
+              <span>⌕</span>
+              <input
+                type="search"
+                id="areaSearchInput"
+                placeholder="ค้นหาพื้นที่..."
+              >
+            </div>
+          </div>
+
+          <div id="areaCards" class="area-grid">
+            <div class="empty-state">
+              <div>⌖</div>
+              <h3>ยังไม่มีข้อมูลพื้นที่</h3>
+              <p>เมื่อมีข้อมูลพื้นที่ในฐานข้อมูล จะแสดงที่นี่</p>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <footer class="footer">
+        SCHOOL AREA SYSTEM © 2026
+        <span>ระบบตรวจสอบเขตพื้นที่ภายในโรงเรียน</span>
+      </footer>
+
+    </main>
+
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>

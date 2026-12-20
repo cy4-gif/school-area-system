@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+
+    <title>เข้าสู่ระบบผู้ดูแล | SCHOOL AREA SYSTEM</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+
+    <main class="login-container">
+
+        <section class="login-card">
+
+            <div class="brand-icon">
+                <span>SA</span>
+            </div>
+
+            <div class="brand-text">
+                <h1>SCHOOL AREA</h1>
+                <p>MANAGEMENT SYSTEM</p>
+            </div>
+
+            <div class="login-heading">
+                <h2>เข้าสู่ระบบผู้ดูแล</h2>
+                <p>กรุณากรอกข้อมูลเพื่อเข้าสู่ระบบจัดการพื้นที่</p>
+            </div>
+
+            <form id="loginForm">
+
+                <div class="form-group">
+                    <label for="username">ชื่อผู้ใช้</label>
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="กรอกชื่อผู้ใช้"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">รหัสผ่าน</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="กรอกรหัสผ่าน"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <div id="loginMessage" class="message" role="alert"></div>
+
+                <button type="submit" id="loginButton">
+                    <span id="buttonText">เข้าสู่ระบบ</span>
+                </button>
+
+            </form>
+
+            <a href="index.html" class="back-link">
+                ← กลับหน้าหลัก
+            </a>
+
+            <div class="footer">
+                SCHOOL AREA SYSTEM © 2026
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="admin.js"></script>
+
+</body>
+</html>
